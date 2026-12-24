@@ -43,50 +43,106 @@ function openDB(): Promise<IDBDatabase> {
   });
 }
 
+// HEAD 探测超时：源不可达（如 huggingface.co 被墙）时最多等这么久
+const PROBE_TIMEOUT_MS = 5000;
+// 探测结果缓存时长：会话内短时间内不重复探测同一源
+const PROBE_CACHE_TTL_MS = 5 * 60 * 1000;
+
+interface ProbeResult {
+  reachable: boolean;
+  timestamp: number;
+}
+
+const probeResults = new Map<string, ProbeResult>();
+
+// 用 HEAD 请求快速判断源是否可达，避免对不可达的源发起完整下载
+async function probeUrl(url: string, signal?: AbortSignal): Promise<boolean> {
+  const cached = probeResults.get(url);
+  if (cached && Date.now() - cached.timestamp < PROBE_CACHE_TTL_MS) {
+    return cached.reachable;
+  }
+
+  // 合并用户取消信号与探测超时
+  const controller = new AbortController();
+  const timeoutId = setTimeout(() => controller.abort(), PROBE_TIMEOUT_MS);
+  const onUserAbort = () => controller.abort();
+  signal?.addEventListener('abort', onUserAbort, { once: true });
+
+  try {
+    const response = await fetch(url, {
+      method: 'HEAD',
+      headers: { Accept: '*/*' },
+      signal: controller.signal,
+    });
+    // 405 表示服务器不支持 HEAD 但本身可达，GET 仍可能成功
+    const reachable = response.ok || response.status === 405;
+    probeResults.set(url, { reachable, timestamp: Date.now() });
+    return reachable;
+  } catch (err) {
+    if (signal?.aborted) {
+      throw err;
+    }
+    probeResults.set(url, { reachable: false, timestamp: Date.now() });
+    return false;
+  } finally {
+    clearTimeout(timeoutId);
+    signal?.removeEventListener('abort', onUserAbort);
+  }
+}
+
+async function tryDownload(
+  url: string,
+  signal: AbortSignal | undefined,
+  errors: string[],
+  label: string,
+): Promise<Response | null> {
+  try {
+    const response = await fetch(url, {
+      headers: { Accept: '*/*' },
+      signal,
+    });
+    if (response.ok) return response;
+    errors.push(`${label}: HTTP ${response.status}`);
+  } catch (err) {
+    if (err instanceof Error && err.name === 'AbortError') {
+      throw err;
+    }
+    errors.push(`${label}: ${err instanceof Error ? err.message : String(err)}`);
+  }
+  return null;
+}
+
 async function fetchWithFallback(
   model: { downloadUrl: string; feedbackUrl: string[] },
   signal?: AbortSignal,
 ): Promise<Response> {
+  const candidates = [model.downloadUrl, ...(model.feedbackUrl ?? [])].filter(Boolean);
   const errors: string[] = [];
 
-  // 优先尝试 downloadUrl
-  if (model.downloadUrl) {
-    try {
-      const response = await fetch(model.downloadUrl, {
-        headers: { Accept: '*/*' },
+  // 并行 HEAD 探测所有源，按优先级直接选择第一个可达的源下载，
+  // 避免 huggingface.co 不可达时仍先请求它再回退到镜像
+  if (candidates.length > 0) {
+    const reachable = await Promise.all(candidates.map((url) => probeUrl(url, signal)));
+    const preferred = reachable.findIndex((ok) => ok);
+    if (preferred !== -1) {
+      const response = await tryDownload(
+        candidates[preferred],
         signal,
-      });
-      if (response.ok) return response;
-      errors.push(`downloadUrl: HTTP ${response.status}`);
-    } catch (err) {
-      if (err instanceof Error && err.name === 'AbortError') {
-        throw err;
-      }
-      errors.push(`downloadUrl: ${err instanceof Error ? err.message : String(err)}`);
+        errors,
+        `source[${preferred}]`,
+      );
+      if (response) return response;
+    } else {
+      errors.push('probe: all sources unreachable');
     }
   } else {
-    errors.push('downloadUrl: empty');
+    errors.push('candidate: empty');
   }
 
-  const mirrors = model.feedbackUrl ?? [];
-  if (mirrors.length === 0) {
-    errors.push('feedbackUrl: empty');
-  }
-
-  for (let index = 0; index < mirrors.length; index += 1) {
-    try {
-      const response = await fetch(mirrors[index], {
-        headers: { Accept: '*/*' },
-        signal,
-      });
-      if (response.ok) return response;
-      errors.push(`feedbackUrl[${index}]: HTTP ${response.status}`);
-    } catch (err) {
-      if (err instanceof Error && err.name === 'AbortError') {
-        throw err;
-      }
-      errors.push(`feedbackUrl[${index}]: ${err instanceof Error ? err.message : String(err)}`);
-    }
+  // 兜底：按原顺序逐个尝试（如 HEAD 被网关拦截但 GET 可用的场景）
+  for (let index = 0; index < candidates.length; index += 1) {
+    const response = await tryDownload(candidates[index], signal, errors, `source[${index}]`);
+    if (response) return response;
   }
 
   throw new Error(`Failed to download model from all URLs: ${errors.join('; ')}`);
