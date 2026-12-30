@@ -1038,6 +1038,7 @@ export function SettingsPage() {
                           src="https://inpaintx.itea.dev/favicon.ico"
                           alt="InpaintX"
                           className="h-5 w-5"
+                          crossOrigin="anonymous"
                         />
                       </div>
                       <div className="flex-1 min-w-0">
