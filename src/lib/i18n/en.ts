@@ -250,6 +250,9 @@ export const translations = {
   toolPicNookName: 'PicNook',
   toolPicNookDesc:
     'Browser Image Toolbox - A free, privacy-first toolbox for cropping, color adjustment, resizing, watermarking, format conversion, and more, all running locally',
+  toolInpaintXName: 'InpaintX',
+  toolInpaintXDesc:
+    'Image Inpainting & Watermark Removal - A browser-based inpainting tool to erase watermarks and unwanted objects with intelligent fill',
 
   aboutTitle: 'About BGX',
   aboutDescription:
