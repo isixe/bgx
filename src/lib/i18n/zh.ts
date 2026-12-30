@@ -195,6 +195,10 @@ export const translations = {
   language: '语言',
   languageZh: '中文',
   languageEn: 'English',
+  languageJa: '日本語',
+  languageRu: 'Русский',
+  languagePt: 'Português',
+  languageEs: 'Español',
 
   darkMode: '深色模式',
   lightMode: '浅色模式',

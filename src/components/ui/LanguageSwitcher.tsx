@@ -27,6 +27,10 @@ export function LanguageSwitcher() {
   const languages: { value: Language; label: string }[] = [
     { value: 'zh', label: t('languageZh') },
     { value: 'en', label: t('languageEn') },
+    { value: 'ja', label: t('languageJa') },
+    { value: 'ru', label: t('languageRu') },
+    { value: 'pt', label: t('languagePt') },
+    { value: 'es', label: t('languageEs') },
   ];
 
   return (

@@ -1,10 +1,14 @@
 import { useState, useEffect, useCallback } from 'react';
 import { translations as zh } from './zh';
 import { translations as en, type TranslationKey } from './en';
+import { translations as ja } from './ja';
+import { translations as ru } from './ru';
+import { translations as pt } from './pt';
+import { translations as es } from './es';
 
-export type Language = 'zh' | 'en';
+export type Language = 'zh' | 'en' | 'ja' | 'ru' | 'pt' | 'es';
 
-const translations = { zh, en };
+const translations = { zh, en, ja, ru, pt, es };
 
 const DEFAULT_LANGUAGE: Language = 'en';
 
@@ -12,6 +16,10 @@ const DEFAULT_LANGUAGE: Language = 'en';
 const titles: Record<Language, string> = {
   zh: 'BGX - 背景移除工具',
   en: 'BGX - Background Remover',
+  ja: 'BGX - 背景除去ツール',
+  ru: 'BGX - Удаление фона',
+  pt: 'BGX - Removedor de Fundo',
+  es: 'BGX - Eliminador de Fondo',
 };
 
 declare global {
@@ -21,7 +29,14 @@ declare global {
 }
 
 function isLanguage(value: unknown): value is Language {
-  return value === 'zh' || value === 'en';
+  return (
+    value === 'zh' ||
+    value === 'en' ||
+    value === 'ja' ||
+    value === 'ru' ||
+    value === 'pt' ||
+    value === 'es'
+  );
 }
 
 /**
@@ -40,9 +55,12 @@ function resolveClientLanguage(): Language | null {
   if (isLanguage(stored)) {
     return stored;
   }
-  if (navigator.language.toLowerCase().startsWith('zh')) {
-    return 'zh';
-  }
+  const navLang = navigator.language.toLowerCase();
+  if (navLang.startsWith('zh')) return 'zh';
+  if (navLang.startsWith('ja')) return 'ja';
+  if (navLang.startsWith('ru')) return 'ru';
+  if (navLang.startsWith('pt')) return 'pt';
+  if (navLang.startsWith('es')) return 'es';
   return null;
 }
 

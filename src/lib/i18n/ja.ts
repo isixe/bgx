@@ -1,0 +1,336 @@
+export const translations = {
+  appName: 'BGX',
+  appSubtitle: '背景除去ツール',
+  pageTitle: 'BGX - 背景除去ツール',
+  privacyBadge: 'ローカル処理・プライバシー保護',
+
+  heroBadge: '完全無料・登録不要',
+  heroTitle: 'AI が画像の背景を自動で削除',
+  heroDescription:
+    '先進的な AI モデルが被写体を自動認識して背景を除去します。人物、商品、EC 商品画像など、あらゆるシーンに対応',
+
+  featuresTitle: '機能',
+  featurePrivacy: 'プライバシー保護',
+  featurePrivacyDesc: 'すべての処理はローカルで行われ、画像はサーバーにアップロードされません',
+  featureSpeed: '高速処理',
+  featureSpeedDesc: 'WebAssembly と GPU アクセラレーションによる高速処理',
+  featureFormats: '多彩なフォーマット',
+  featureFormatsDesc: 'JPG、PNG、WebP、BMP、TIFF など一般的な形式に対応',
+  featureExport: '柔軟なエクスポート',
+  featureExportDesc: 'PNG、JPG、WebP 形式でエクスポート可能',
+
+  benefitsTitle: '一括処理に対応',
+  benefitsSubtitle: 'インストール不要、ブラウザだけで動作',
+  benefitNoInstall: 'インストール不要',
+  benefitNoPayment: '支払い不要',
+  benefitNoRegister: '登録不要',
+  benefitFree: '完全無料',
+
+  useCasesTitle: '活用シーン',
+  useCaseCreative: 'クリエイティブデザイン',
+  useCaseCreativeDesc: 'ポスター、バナー、画像合成',
+  useCaseBusiness: 'ビジネスオフィス',
+  useCaseBusinessDesc: 'スライド、履歴書、パンフレット',
+  useCasePhoto: '写真編集',
+  useCasePhotoDesc: '人物レタッチ、背景交換',
+
+  uploaderTitle: 'クリックまたはドラッグでアップロード',
+  uploaderSubtitle: 'JPG、PNG、WebP 対応、最大 30MB',
+  uploaderPaste: 'または Ctrl+V で画像を貼り付け',
+  modelLabel: 'モデル:',
+  uploaderDrop: '離すと画像をアップロードします',
+  errorUnsupportedFormat:
+    '対応していない画像形式です。JPG、PNG、WebP、BMP、TIFF、SVG、AVIF、HEIC をアップロードしてください。',
+  errorFileTooLarge: '画像サイズは 30MB を超えることはできません',
+  errorReadFailed: '画像の読み取りに失敗しました',
+  errorSourceFileMissing: '元ファイルが見つかりません。移動または削除された可能性があります。',
+  sourceFileMissing: '元の画像を利用できません',
+
+  modelSelectorTitle: 'モデルを選択',
+  modelOutputSize: '出力サイズ',
+  modelSwitchHint: '切り替え後に自動で再処理します',
+  modelResolution: 'px',
+
+  modelGroup: {
+    u2net: 'U2Net シリーズ',
+    u2netDesc: '定番のセグメンテーションネットワーク。高速で日常利用に最適',
+    isnet: 'ISNet シリーズ',
+    isnetDesc: 'より細部まで精細な高解像度モデル',
+    bria: 'BRIA RMBG シリーズ',
+    briaDesc: 'プロ仕様の背景除去。最高品質',
+    ben2: 'BEN2 シリーズ',
+    ben2Desc: '滑らかで精細なエッジの最先端セグメンテーション',
+    modnet: 'MODNet シリーズ',
+    modnetDesc: 'リアルタイム人物マッティング。人物や自撮りに最適',
+    inspyrenet: 'InSPyReNet シリーズ',
+    inspyrenetDesc: 'ACCV 2022 のセグメンテーション。髪や半透明のエッジ処理に優れる',
+  },
+
+  model: {
+    u2netp: {
+      desc: '軽量モデル。高速でほとんどのシナリオに適する',
+    },
+    u2net: {
+      desc: '高精度モデル。より高品質だが処理は遅め',
+    },
+    u2net_human_seg: {
+      desc: '人物セグメンテーション専用',
+    },
+    silueta: {
+      desc: '軽量シルエットモデル',
+    },
+    'isnet-general-use': {
+      desc: '高精度な汎用モデル',
+    },
+    'isnet-anime': {
+      desc: 'アニメ・イラストに最適化',
+    },
+    large: {
+      desc: 'imgly 大モデル。最高品質',
+    },
+    medium: {
+      desc: 'imgly 中モデル。品質と速度のバランス',
+    },
+    small: {
+      desc: 'imgly 小モデル。速度優先',
+    },
+    PPModnet_MobileNetV2: {
+      desc: 'PaddlePaddle 軽量人物セグメンテーション',
+    },
+    'bria-rmbg': {
+      desc: 'BRIA AI RMBG モデル。汎用の高品質背景除去',
+    },
+    'bria-rmbg-fp16': {
+      desc: 'BRIA RMBG FP16 版。半精度で品質を保ちつつ小型',
+    },
+    'bria-rmbg-quantized': {
+      desc: 'BRIA RMBG 量子化版。最小サイズで許容範囲の品質',
+    },
+    'ben2-fp16': {
+      desc: '髪や毛などの細部の分離に優れ、ダウンロードサイズも小さい',
+    },
+    'ben2-fp32': {
+      desc: '髪や毛などの細部の分離に優れ、エッジもより滑らか',
+    },
+    modnet: {
+      desc: 'Trimap 不要の人物マッティング。半透明の髪に強く、自然なエッジを保持',
+    },
+    'inspyrenet-res2net50': {
+      desc: 'Res2Net50 バックボーン 384px。細部の保持に強く、速度は中程度',
+    },
+  },
+
+  processingTitle: '処理中...',
+  processingFirstTime:
+    '初回利用時はモデルファイルのダウンロードが必要です。数分かかる場合があります',
+  processingInProgress: '処理が進行中です',
+  processingWaitHint: 'お待ちください。処理完了後にエクスポートできます',
+  cancel: '処理をキャンセル',
+  cancelProcessing: '処理をキャンセル',
+  startProcessing: '処理を開始',
+  reprocess: '再処理',
+
+  exportTitle: '画像をエクスポート',
+  formatPng: 'PNG',
+  formatPngDesc: '透明背景・ロスレス品質',
+  formatJpg: 'JPG',
+  formatJpgDesc: '白背景・互換性が高い',
+  formatWebp: 'WebP',
+  formatWebpDesc: '小サイズ・最新ブラウザ向け',
+  downloadImage: '画像をダウンロード',
+  copyToClipboard: 'クリップボードにコピー (PNG)',
+  copied: 'クリップボードにコピーしました',
+  copyFailed:
+    'クリップボードにコピーできませんでした。ブラウザの制限の可能性があります。「画像をダウンロード」から保存してください。',
+  clipboardHint: '* クリップボードへのコピーは透明度を保つため、常に PNG 形式が使用されます',
+  processNewImage: '新しい画像を処理',
+
+  previewTitle: 'プレビュー比較',
+  previewOriginal: '元画像',
+  previewResult: '結果',
+  previewDragHint: 'スライダーをドラッグしてビフォーアフターを比較',
+  previewBackground: 'プレビュー背景',
+  backgroundTransparent: '透明',
+  backgroundBlack: '黒',
+  backgroundWhite: '白',
+  backgroundCustom: 'カスタムカラー',
+  previewBackgroundPosition: '背景コントロールの位置',
+  previewBackgroundPositionDesc: '背景コントロールを折りたたむ端を選択します',
+  backgroundPositionTop: '上',
+  backgroundPositionBottom: '下',
+  backgroundPositionLeft: '左',
+  backgroundPositionRight: '右',
+  backgroundImage: 'カスタム画像',
+  backgroundImageClear: '画像の背景を解除',
+  backgroundImageScope: '画像背景の適用範囲',
+  backgroundImageScopeDesc:
+    'アップロードした画像の背景を現在の画像のみに適用するか、すべての画像に適用するかを選択します',
+  backgroundImageScopeItem: '現在の画像',
+  backgroundImageScopeGlobal: 'すべての画像',
+  processingHint: '処理中...',
+  processingModelDownload: '初回利用時はモデルファイルのダウンロードが必要です',
+
+  errorTitle: 'エラー',
+
+  footerText: 'Powered by ONNX Runtime Web • すべての処理はローカルで完結',
+
+  settings: '設定',
+  modelsPageTitle: 'モデル設定',
+  checkStatus: '確認',
+  checking: '確認中...',
+  available: '利用可能',
+  unavailable: '利用不可',
+  download: 'ダウンロード',
+  delete: '削除',
+  downloading: 'ダウンロード中...',
+  downloaded: 'ダウンロード済み',
+  notDownloaded: '未ダウンロード',
+  retry: '再試行',
+  modelDownloadingTitle: 'モデルをダウンロード中',
+  modelDownloadingDesc: '初回利用時はモデルファイルをダウンロードします。しばらくお待ちください...',
+  modelDeletedReDownload: 'モデルが削除されたため、再ダウンロード中...',
+  modelDownloadFailed:
+    'モデルのダウンロードに失敗しました。ネットワーク接続を確認して再試行してください',
+  modelDownloadFailedTitle: 'ダウンロード失敗',
+  cancelDownload: 'キャンセル',
+  saving: 'キャッシュ中...',
+  defaultModel: 'デフォルト',
+  setAsDefault: 'デフォルトのモデルに設定',
+
+  language: '言語',
+  languageZh: '中文',
+  languageEn: 'English',
+  languageJa: '日本語',
+  languageRu: 'Русский',
+  languagePt: 'Português',
+  languageEs: 'Español',
+
+  darkMode: 'ダークモード',
+  lightMode: 'ライトモード',
+
+  settingsGeneral: '一般',
+  settingsGeneralDesc: 'アプリの一般設定を管理します。',
+  settingsCheckUpdates: '起動時に更新を確認',
+  settingsCheckUpdatesDesc: 'アプリ起動時に GitHub で新しいバージョンを自動的に確認します。',
+  settingsCurrentVersion: '現在のバージョン',
+  updateCheckNow: '更新を確認',
+  updateChecking: '確認中…',
+  updateUpToDate: '最新バージョンです',
+  updateAvailable: '新しいバージョンがあります',
+  updateCheckFailed: '更新を確認できませんでした。しばらくしてから再試行してください。',
+  updateNoticeDesc:
+    'デスクトップアプリの新バージョンが利用可能です。最新の機能と修正を得るためにダウンロードしてください。',
+  updateDownload: 'ダウンロード',
+  updateDismiss: '閉じる',
+  settingsModelSettings: 'モデル設定',
+  settingsAbout: '情報',
+  settingsRelatedTools: '関連ツール',
+  settingsPerformance: 'パフォーマンス',
+  settingsPerformanceDesc: '同時に処理する画像の数を制御します。',
+  settingsConcurrencyDesc:
+    '値を大きくすると一括処理は速くなりますが、並列ジョブごとにモデルのコピーを保持するため、より多くのメモリを使用します。',
+  gpuAcceleration: 'GPU アクセラレーション',
+  gpuAccelerationDesc:
+    'GPU (WebGPU) を使用して処理を高速化します。利用できない場合は自動的に CPU にフォールバックします。',
+  gpuFallbackNotice: 'ここでは GPU アクセラレーションを利用できないため、CPU に切り替えました。',
+  gpuFallbackInsecure:
+    'WebGPU にはセキュアコンテキストが必要です。localhost または HTTPS でこのページを開いてください。',
+  gpuFallbackUnsupported: 'このブラウザは WebGPU に対応していません。',
+  cpuConcurrency: 'CPU 並列数',
+  gpuConcurrency: 'GPU 並列数',
+  settingsGpuConcurrencyDesc:
+    'WebGPU での実測では、GPU 並列数を上げてもスループットは向上せず、画像が互いに待たされてすべての処理が遅くなるだけでした。',
+  preloadModels: 'モデルのプリロード',
+  settingsPreloadDesc:
+    '一括処理のキューがあるとき、アイドル中のワーカーでモデルを先に読み込み、処理開始を速くします。より多くのメモリを使用します。',
+  keyboardMode: 'キーボード操作',
+  keyboardModeDesc:
+    '比較軸の移動と画像の切り替えに使うキーを選択します。方向キーは ↑ ↓ で画像切替、← → で軸移動。WASD は W S で画像切替、A D で軸移動。',
+  relatedToolsSubtitle:
+    'こちらは私のその他のプロジェクトです。画像処理ツールに興味があれば、ぜひご利用ください。',
+  toolImageDashName: 'Image Dash',
+  toolImageDashDesc:
+    '逆引き画像・テキスト検索 - Google、Yandex、Bing などのプラットフォームで画像をすばやく検索',
+  toolBg2xName: 'bg2x',
+  toolBg2xDesc:
+    'AI 画像超解像 - 無料・プライバシー重視の AI 拡大ツール。最大 4 倍のロスレス拡大に対応',
+  toolPicNookName: 'PicNook',
+  toolPicNookDesc:
+    'ブラウザ画像ツールボックス - 無料・プライバシー重視。切り抜き、色調整、リサイズ、透かし、形式変換などをすべてローカルで処理',
+  toolInpaintXName: 'InpaintX',
+  toolInpaintXDesc:
+    '画像修復・透かし除去 - ブラウザベースの画像修復ツール。塗るだけで透かしや不要物を消して賢く補完',
+
+  aboutTitle: 'BGX について',
+  aboutDescription:
+    'AI 搭載の無料・プライバシー重視の背景除去ツール。すべての処理はブラウザ内でローカルに行われます。',
+  aboutGithub: 'GitHub リポジトリ',
+  aboutVersion: 'バージョン',
+  aboutLicense: 'ライセンス',
+  aboutTechStack: '技術スタック',
+  aboutAuthor: '作者',
+  aboutAuthorName: 'isixe',
+  aboutClose: '設定を閉じる',
+
+  selectAll: 'すべて選択',
+  back: '戻る',
+  previousImage: '前の画像',
+  nextImage: '次の画像',
+  batchEmpty: '画像がまだありません',
+  batchProgress: '進捗',
+  batchProgressFailed: '件失敗',
+  batchConcurrency: '並列数',
+  batchStatusCompleted: '完了',
+  batchStatusFailed: '失敗',
+  batchStatusPending: '待機中',
+  batchStatusCancelled: 'キャンセル済み',
+  batchExport: 'エクスポート',
+  batchExportAll: 'すべてエクスポート',
+  batchExportSelected: '選択をエクスポート',
+  batchExportZip: 'ZIP でエクスポート',
+  batchExportSaveDialogTitle: '画像の保存先フォルダを選択',
+  batchExportZipSaveDialogTitle: 'ZIP ファイルの保存先を選択',
+  batchExportSaveFailed: '画像の保存に失敗しました。もう一度お試しください。',
+  batchExportSaveSuccess: '画像を保存しました。',
+  batchExportZipSuccess: 'ZIP をエクスポートしました。',
+  batchExportSelectedZip: '選択分を ZIP でエクスポート',
+  batchExportAllZip: 'すべて ZIP でエクスポート',
+  batchExportZipping: 'ZIP 化中',
+  batchExportConfirmTitle: 'エクスポートの確認',
+  batchExportConfirmMessage:
+    'リストに未完了の画像が {remaining} 枚あります。完了した {completed} 枚だけをエクスポートしますか？',
+  batchExportConfirmOk: 'エクスポート',
+  batchExportConfirmCancel: 'キャンセル',
+
+  desktopApp: 'デスクトップアプリ',
+
+  downloadPage: {
+    documentTitle: 'BGX - デスクトップアプリのダウンロード',
+    title: 'BGX デスクトップアプリ',
+    subtitle:
+      'Web 版と同じ AI エンジンを搭載した完全なデスクトップアプリケーション。オフラインでの背景除去に対応。',
+    versionLabel: '最新リリース',
+    recommended: 'お使いのシステムに一致',
+    loading: '最新リリースを読み込み中…',
+    loadFailed: 'リリース情報を読み込めませんでした。ネットワークを確認して再試行してください。',
+    retry: '再試行',
+    windows: 'Windows',
+    macOS: 'macOS',
+    linux: 'Linux',
+    kindWinInstaller: 'インストーラー (x64)',
+    kindWinPortable: 'ポータブル実行ファイル',
+    kindMacDmg: 'ディスクイメージ (DMG)',
+    kindMacZip: 'アーカイブ (ZIP)',
+    kindLinuxAppImage: 'AppImage',
+    kindLinuxDeb: 'Debian パッケージ (.deb)',
+    download: 'ダウンロード',
+    noAssets: '最新リリースにこのプラットフォームのダウンロードファイルはありません。',
+    footerNote: 'ファイルは最新の GitHub Release から直接ダウンロードされます。',
+    backToWeb: 'Web 版を開く',
+    featureOffline: 'インストール後は完全オフラインで動作',
+    featureBatch: '同じ AI モデルで一括処理',
+    featureFree: '無料・オープンソース、アカウント不要',
+  },
+} as const;
+
+export type TranslationKey = keyof typeof translations;

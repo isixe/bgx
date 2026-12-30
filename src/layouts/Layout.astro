@@ -89,21 +89,35 @@ const fullOgImageUrl = ogImage.startsWith('http') ? ogImage : `${siteUrl}${ogIma
 
     <!-- Language anti-flash: resolve the active language before first paint and
          expose it to the i18n module via window.__BGX_LANG__, so the client island
-         renders in the correct language on its very first frame (no en→zh flip). -->
+         renders in the correct language on its very first frame (no flip). -->
     <script is:inline>
       (function () {
+        var LANGS = ['zh', 'en', 'ja', 'ru', 'pt', 'es'];
+        var TITLES = {
+          zh: 'BGX - 背景移除工具',
+          en: 'BGX - Background Remover',
+          ja: 'BGX - 背景除去ツール',
+          ru: 'BGX - Удаление фона',
+          pt: 'BGX - Removedor de Fundo',
+          es: 'BGX - Eliminador de Fondo',
+        };
         try {
           var stored = localStorage.getItem('bgx-language');
-          var lang =
-            stored === 'zh' || stored === 'en'
-              ? stored
-              : (navigator.language || '').toLowerCase().indexOf('zh') === 0
-                ? 'zh'
-                : 'en';
+          var lang = LANGS.indexOf(stored) !== -1 ? stored : null;
+          if (!lang) {
+            var nav = (navigator.language || '').toLowerCase();
+            for (var i = 0; i < LANGS.length; i++) {
+              if (nav.indexOf(LANGS[i]) === 0) {
+                lang = LANGS[i];
+                break;
+              }
+            }
+            lang = lang || 'en';
+          }
           window.__BGX_LANG__ = lang;
           document.documentElement.lang = lang;
           document.documentElement.setAttribute('data-lang', lang);
-          document.title = lang === 'zh' ? 'BGX - 背景移除工具' : 'BGX - Background Remover';
+          document.title = TITLES[lang];
         } catch (e) {
           /* localStorage unavailable — fall back to the server-rendered defaults */
         }

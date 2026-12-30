@@ -198,6 +198,10 @@ export const translations = {
   language: 'Language',
   languageZh: '中文',
   languageEn: 'English',
+  languageJa: '日本語',
+  languageRu: 'Русский',
+  languagePt: 'Português',
+  languageEs: 'Español',
 
   darkMode: 'Dark Mode',
   lightMode: 'Light Mode',
