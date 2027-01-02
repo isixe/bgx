@@ -124,7 +124,7 @@ async function loadWasmBinary(): Promise<ArrayBuffer> {
   if (!response.ok) {
     throw new Error(`Failed to load WASM binary: HTTP ${response.status}`);
   }
-  // public/ 裡是 gzip 壓縮版（繞過 Pages 的 25 MiB 限制）；SAB 路徑由 pool 解壓後才送進來。
+  // public/wasm/ 里是 gzip 压缩版（绕过 Pages 的 25 MiB 限制）；SAB 路径由 pool 解压后才送进来。
   return decodeOrtWasm(await response.arrayBuffer());
 }
 

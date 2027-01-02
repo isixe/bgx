@@ -338,7 +338,7 @@ export class OnnxWorkerPool {
           return;
         }
         const payload = await response.arrayBuffer();
-        // public/ 裡放的是 gzip 壓縮後的 wasm（繞過 Pages 的 25 MiB 限制），共享給 worker 前只解壓一次。
+        // public/wasm/ 里放的是 gzip 压缩后的 wasm（绕过 Pages 的 25 MiB 限制），共享给 worker 前只解压一次。
         const bytes = await decodeOrtWasm(payload);
         if (this.disposed) {
           return;
