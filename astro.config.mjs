@@ -7,8 +7,8 @@ import { fileURLToPath } from 'url';
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 
 // onnxruntime-web 的 webgpu bundle 内部用 `new URL('*.wasm', import.meta.url)`
-// 引用 WASM，Vite 会把这些资源额外产出到 _astro/ 下。运行时我们统一从 public/ 根目录
-// 按 env.wasm.wasmBinary 加载 asyncify 版 WASM（该 bundle 内置的正是 asyncify 胶水），
+// 引用 WASM，Vite 会把这些资源额外产出到 _astro/ 下。运行时我们统一从 public/wasm/ 下
+// 的 gzip 版按 env.wasm.wasmBinary 加载 asyncify 版 WASM（该 bundle 内置的正是 asyncify 胶水），
 // 这些 _astro 副本不会被请求，构建后直接移除以免污染产物。
 function stripRedundantOrtWasm() {
   return {

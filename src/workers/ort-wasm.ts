@@ -1,8 +1,8 @@
 // onnxruntime-web/webgpu 内置的是 asyncify 版 WASM 胶水，必须加载与之 ABI 匹配的
-// ort-wasm-simd-threaded.asyncify.wasm（由 scripts/copy-ort-wasm.mjs 以 gzip 形式生成到 public/），
+// ort-wasm-simd-threaded.asyncify.wasm（由 scripts/copy-ort-wasm.mjs 以 gzip 形式生成到 public/wasm/），
 // 否则后端初始化会失败。压缩是为了绕过 Cloudflare Pages 的 25 MiB 单文件限制。
 // 主线程与 worker 共用同一常量与解码函数，避免两处路径或行为不一致。
-export const ORT_WASM_URL = '/ort-wasm-simd-threaded.asyncify.wasm.gz';
+export const ORT_WASM_URL = '/wasm/ort-wasm-simd-threaded.asyncify.wasm.gz';
 
 function isWasmBinary(head: Uint8Array): boolean {
   // "\0asm"
