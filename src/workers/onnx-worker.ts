@@ -1,7 +1,7 @@
 import { env, InferenceSession, Tensor } from 'onnxruntime-web';
 import type { PostprocessMode, PreprocessMode } from '../types/app';
 import { getMaxSessionThreads } from '../utils/concurrency';
-import { ORT_WASM_URL } from './ort-wasm';
+import { decodeOrtWasm, ORT_WASM_URL } from './ort-wasm';
 
 type ExecutionMode = 'gpu' | 'wasm';
 
@@ -124,7 +124,8 @@ async function loadWasmBinary(): Promise<ArrayBuffer> {
   if (!response.ok) {
     throw new Error(`Failed to load WASM binary: HTTP ${response.status}`);
   }
-  return response.arrayBuffer();
+  // public/ 裡是 gzip 壓縮版（繞過 Pages 的 25 MiB 限制）；SAB 路徑由 pool 解壓後才送進來。
+  return decodeOrtWasm(await response.arrayBuffer());
 }
 
 function ensureWasmBinary(): Promise<void> {

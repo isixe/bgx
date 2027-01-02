@@ -6,7 +6,7 @@ import {
   GPU_CONCURRENCY,
 } from '../utils/concurrency';
 import type { PostprocessMode, PreprocessMode } from '../types/app';
-import { ORT_WASM_URL } from './ort-wasm';
+import { decodeOrtWasm, ORT_WASM_URL } from './ort-wasm';
 
 export interface PoolImageResult {
   type: 'success' | 'error' | 'cancelled';
@@ -337,7 +337,9 @@ export class OnnxWorkerPool {
         if (!response.ok) {
           return;
         }
-        const bytes = await response.arrayBuffer();
+        const payload = await response.arrayBuffer();
+        // public/ 裡放的是 gzip 壓縮後的 wasm（繞過 Pages 的 25 MiB 限制），共享給 worker 前只解壓一次。
+        const bytes = await decodeOrtWasm(payload);
         if (this.disposed) {
           return;
         }
