@@ -12,6 +12,7 @@
     "dev": "astro dev --host",
     "dev:electron": "concurrently -k -s first \"astro dev\" \"wait-on -t 60000 tcp:127.0.0.1:8971 && cross-env ELECTRON_DEV=1 electron .\"",
     "start": "electron .",
+    "prebuild": "node scripts/copy-ort-wasm.mjs",
     "build": "astro build",
     "build:win": "astro build && electron-builder --win",
     "preview": "astro preview",
@@ -25,7 +26,7 @@
     "check": "pnpm format && pnpm lint:strict && pnpm type-check",
     "hooks:install": "node scripts/install-git-hooks.mjs",
     "prepare": "node scripts/install-git-hooks.mjs",
-    "postinstall": "node -e \"const fs=require('fs'),p=require('path');const files=['ort-wasm-simd-threaded.asyncify.wasm'];const dir='node_modules/onnxruntime-web/dist';for(const f of files){const s=p.join(dir,f),d=p.join('public',f);if(fs.existsSync(s)){fs.copyFileSync(s,d);console.log('WASM copied to public/: '+f)}else{console.log('WASM not found, skipping: '+f)}}\""
+    "postinstall": "node scripts/copy-ort-wasm.mjs"
   },
   "build": {
     "appId": "dev.itea.bgx",
